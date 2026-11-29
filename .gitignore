@@ -1,0 +1,6 @@
+# Client documents and design concepts stay on this computer only
+docs/
+# Old copies from before the site was built into the root (safe to delete)
+site/
+src/
+node_modules/

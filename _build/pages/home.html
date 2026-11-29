@@ -1,0 +1,105 @@
+<section class="hero pad" id="home" data-fab-hide>
+  <div class="route" aria-hidden="true"><div class="orbit"><svg><use href="#plane"></use></svg></div></div>
+  <div class="seat">
+    <h1>
+      <span class="say l"><i>Every good </i><i>journey </i></span>
+      <span class="say r"><i>begins with </i><span class="name">Vinayak.<svg class="swoosh" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 21C70 42 205 40 283 5C218 31 92 36 2 21Z" fill="#d7b56d"></path><g transform="translate(281 -9) rotate(-28) scale(.9)"><use href="#plane" width="24" height="24" fill="#352b67"></use></g></svg></span></span>
+    </h1>
+    <p class="note l"><span>Holidays, pilgrimages, flights, hotels and vehicles on hire, all from one desk.</span></p>
+    <p class="note r"><span>Looking after journeys from Gangotri Circle, Ahmedabad, since 1999.</span></p>
+
+    <div class="window" id="window" data-scene="flights" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <div class="ply edge"></div><div class="ply frame"></div><div class="ply ring"></div><div class="ply recess"></div>
+        <div class="ply glass">
+          <div class="scene s-flights">
+            <div class="view"><img src="{{IMG}}wing-h480.webp" srcset="{{IMG}}wing-h480.webp 480w, {{IMG}}wing-h760.webp 760w" sizes="(max-width:820px) 62vw, 380px" width="480" height="615" fetchpriority="high" alt=""></div>
+            <div class="shine"></div><div class="blind"></div>
+          </div>
+          <div class="scene s-holidays">
+            <div class="view"><img data-pic="kashmir" width="480" height="381" alt=""></div>
+            <div class="shine"></div><div class="shutter"></div>
+          </div>
+          <div class="scene s-vehicles">
+            <div class="view"><img data-pic="road" width="480" height="369" alt=""></div>
+            <div class="shine"></div><div class="pane"></div>
+          </div>
+          <div class="scene s-hotels">
+            <div class="view"><img data-pic="pool" width="480" height="600" alt=""></div>
+            <div class="curtain l"></div><div class="curtain r"></div>
+          </div>
+          <div class="scene s-pilgrimage">
+            <div class="view"><img data-pic="kedarnath" width="480" height="600" alt=""></div>
+            <div class="bell"><svg viewBox="0 0 58 62"><circle cx="29" cy="7" r="5" fill="none" stroke="#d7b56d" stroke-width="3"></circle><path d="M29 11c12 0 17 8 18 20 1 11 4 15 9 19H2c5-4 8-8 9-19 1-12 6-20 18-20z" fill="#d7b56d"></path><path d="M11 31h36M6 45h46" stroke="#8f6b25" stroke-width="2"></path><circle cx="29" cy="55" r="6" fill="#a98438"></circle></svg></div>
+            <div class="door l"><i></i><i></i></div><div class="door r"><i></i><i></i></div>
+          </div>
+        </div>
+        <span class="mirror"><i><img data-pic="road" width="120" height="180" alt=""></i></span>
+      </div>
+    </div>
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.getElementById('window').classList.add('shut'); setTimeout(function () { document.getElementById('window').classList.remove('shut'); }, 450); }</script>
+  </div>
+
+  <div class="planner" id="planner">
+    <div class="svc-tabs">
+      <button class="tab" data-k="holidays" aria-pressed="false"><i class="sh-holidays"></i>Holidays</button>
+      <button class="tab" data-k="pilgrimage" aria-pressed="false"><i class="sh-pilgrimage"></i>Pilgrimage</button>
+      <button class="tab on" data-k="flights" aria-pressed="true"><i class="sh-flights"></i>Flights</button>
+      <button class="tab" data-k="vehicles" aria-pressed="false"><i class="sh-vehicles"></i>Vehicles</button>
+      <button class="tab" data-k="hotels" aria-pressed="false"><i class="sh-hotels"></i>Hotels</button>
+      <button class="pause" id="pause" aria-label="Pause the changing window" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="pauseIcon" d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg></button>
+    </div>
+    <div class="fields">
+      <label for="where"><span id="whereLabel">Flying from Ahmedabad to</span><input id="where" placeholder="Delhi, Goa, Dubai…" autocomplete="off"></label>
+      <label class="opt" for="when">When<select id="when"></select></label>
+      <label class="opt" for="pax">Travellers<select id="pax"></select></label>
+      <a class="btn" id="go" target="_blank" rel="noopener" href="{{WA_TALK}}"><svg class="icon" aria-hidden="true"><use href="#wa"></use></svg><span>Ask on WhatsApp</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="packages pad" id="tours" data-fab-hide>
+  <h2>Where shall we take you?</h2>
+  <div class="filters" id="filters"><button class="on" data-k="india" aria-pressed="true">India holidays</button><button data-k="yatra" aria-pressed="false">Pilgrimage</button><button data-k="world" aria-pressed="false">International</button></div>
+  <div class="orb dragging" id="orb" role="group" aria-roledescription="slider" aria-label="Tour packages"><i class="orb-path" aria-hidden="true"></i><div id="cards"></div></div>
+  <div class="deck-info">
+    <button class="arrow" id="prev" aria-label="Previous package"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    <div aria-live="polite"><h3><span id="dName">{{FIRST_NAME}}</span></h3><p id="dRoute">{{FIRST_ROUTE}}</p><p id="dMeta">{{FIRST_META}}</p></div>
+    <button class="arrow" id="next" aria-label="Next package"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+  </div>
+  <div class="trail" aria-hidden="true"><i id="trail"><svg><use href="#plane"></use></svg></i></div>
+  <div class="pk-cta"><a class="btn" id="dView" href="{{FIRST_PAGE}}">View this tour</a><a class="btn wa" id="dAsk" target="_blank" rel="noopener" href="{{WA_FIRST}}"><svg class="icon" aria-hidden="true"><use href="#wa"></use></svg>Get the itinerary</a><a class="pk-all" href="{{ROOT}}tour-packages/">See all {{COUNT}} tours</a></div>
+</section>
+
+<section class="yatras pad" id="pilgrimage" data-fab-hide>
+  <div class="head"><h2 class="h2">Some journeys<br>are prayers.</h2><p>We plan the travel, the stay and Gujarati and Jain meals, so you can keep your mind on the darshan.</p></div>
+  <div class="panels" id="panels"></div>
+</section>
+
+{{VEHICLES}}
+
+<section class="tickets pad" id="services" data-fab-hide="phone">
+  <div class="head"><h2 class="h2">More than tours.<br>Every ticket, one desk.</h2><p>Need only a flight, a room or a vehicle? Send a message and we will arrange it.</p></div>
+  <div class="deck" id="deck"></div>
+</section>
+
+<section class="about pad" id="about">
+  <div class="hang">
+    <div class="luggage">
+      <img src="{{IMG}}logo-420.webp" srcset="{{IMG}}logo-420.webp 420w, {{IMG}}logo-640.webp 640w" sizes="(max-width:820px) 64vw, 344px" width="420" height="420" loading="lazy" decoding="async" alt="Vinayak Travels logo: Shri Ganesha above a coach, a globe and an aeroplane">
+      <dl><div><dt>Owner</dt><dd>Vipul R. Oza</dd></div><div><dt>Travelling since</dt><dd>1999</dd></div></dl>
+    </div>
+  </div>
+  <div class="story">
+    <p class="guj" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    <h2 class="h2">We carry his name. We care for your journey.</h2>
+    <p>Vinayak is the one we remember before every new beginning. Since 1999, that is how we have treated every booking, from a single flight to a holiday for the whole family: as the start of something that matters.</p>
+    <a class="btn" id="aboutWa" target="_blank" rel="noopener" href="{{WA_TALK}}"><svg class="icon" aria-hidden="true"><use href="#wa"></use></svg>Talk to Vinayak Travels</a>
+  </div>
+</section>
+
+<section class="plan pad" id="plan" data-fab-hide>
+  <h2 id="sentence">Tell us in one sentence.</h2>
+  <p class="letter">Namaste, I am <input id="fName" aria-label="Your name" placeholder="your name" autocomplete="given-name">. I need <select id="fWhat" aria-label="What you need"></select> for <input id="fWhere" aria-label="Destination" placeholder="place"> in <select id="fWhen" aria-label="Month"></select>, for <select id="fWho" aria-label="Number of travellers"></select>.</p>
+  <div class="send"><a class="btn" id="send" target="_blank" rel="noopener" href="{{WA_TALK}}"><svg class="icon" aria-hidden="true"><use href="#wa"></use></svg>Send it on WhatsApp</a><span>The sentence becomes your message. No email needed.</span></div>
+</section>

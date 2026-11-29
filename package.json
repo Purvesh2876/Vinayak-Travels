@@ -1,0 +1,11 @@
+{
+  "name": "vinayak-travels",
+  "private": true,
+  "description": "Vinayak Travels website: plain HTML, CSS and JS generated from _build/",
+  "scripts": {
+    "build": "node _build/build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
