@@ -83,7 +83,7 @@
 .dates{display:grid;gap:10px}
 .dates div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
 .dates dt{font:400 20px/1 var(--display)}
-.dates dd{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.dates dd{display:grid;grid-template-columns:repeat(5,minmax(0,58px));gap:6px;margin:0}
 .dates button{min-width:46px;min-height:44px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:16px}
 .dates button:hover,.dates button[aria-pressed=true]{border-color:var(--indigo);background:var(--indigo);color:#fff}
 .side{position:sticky;top:100px;padding:28px;border-radius:32px;background:var(--night);color:#fff}
@@ -222,3 +222,13 @@
 .ride-all{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:960px){.ride-stage{grid-template-columns:minmax(0,1fr)}.ride-photo{min-height:0;aspect-ratio:1.6}}
 @media(max-width:700px){.ride-in{width:calc(100% - 28px)}.ride-head{justify-content:center;text-align:center;margin-bottom:18px}.ride-head p{font-size:16px}.ride-plate i{width:26px;font-size:9px}.ride-plate span{padding:11px 12px 6px;font-size:clamp(21px,6.6vw,30px)}.ride-stage{border-radius:18px}.ride-photo{aspect-ratio:1.3}.ride-cap{padding-top:44px;padding-bottom:12px}.ride-panel{padding:18px 14px}.ride-ask{justify-content:center;text-align:center}.bus{border-radius:26px 12px 12px 26px;gap:3px;padding:7px 7px 7px 14px}.bus i{box-shadow:none}.bus i.sit{box-shadow:inset -2px 0 0 var(--gold)}.chip{padding-inline:10px;font-size:14px}.ride .btns{justify-content:center}}
+
+/* Phones: the same layout at every width. Android phones are about 360px wide, an iPhone 16 Pro about 402px */
+@media(max-width:700px){
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chip{flex:none;padding:3px 2px 0;font-size:clamp(12px,3.5vw,14px)}
+.pk-cta{flex-direction:column;gap:10px}
+.pk-cta .btn{width:min(100%,300px);justify-content:center}
+.pk-all{justify-content:center}
+}
+@media(min-width:1100px){.dates dd{grid-template-columns:repeat(9,minmax(0,50px))}}

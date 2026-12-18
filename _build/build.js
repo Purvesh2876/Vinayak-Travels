@@ -38,7 +38,7 @@ function page({ file, title, description, body, current = '', scripts = '', prel
   const depth = file.split('/').length - 1;
   const root = '../'.repeat(depth);
   const url = SITE_URL && `${SITE_URL}/${file.replace(/index\.html$/, '')}`;
-  const nav = cls => NAV.map(([href, label]) => `<a href="${root}${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const nav = cls => NAV.map(([href, label]) => `<a href="${root + href || './'}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = [{
     '@context': 'https://schema.org', '@type': 'TravelAgency', name: 'Vinayak Travels', foundingDate: '1999',
     telephone: site.phone.display, address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
@@ -70,7 +70,7 @@ ${preload.replaceAll('{{ROOT}}', root)}<link rel="stylesheet" href="${root}asset
   </defs>
 </svg>
 <header class="top pad" id="top">
-  <a class="brand" href="${root}">
+  <a class="brand" href="${root || './'}">
     <span class="seal"><img src="${root}assets/img/logo-192.webp" srcset="${root}assets/img/logo-132.webp 132w, ${root}assets/img/logo-192.webp 192w" sizes="(max-width:820px) 66px, 96px" width="96" height="96" alt=""></span>
     <span><b>Vinayak Travels</b><small>Ahmedabad, since 1999</small></span>
   </a>
@@ -97,7 +97,7 @@ ${body.replaceAll('{{ROOT}}', root).replaceAll('{{IMG}}', root + 'assets/img/')}
     <div><small>Follow</small><a target="_blank" rel="noopener" href="${site.instagram}">Instagram</a></div>
   </div>
   <div class="foot-links">
-    <nav aria-label="Footer">${NAV.map(([href, label]) => `<a href="${root}${href}">${label}</a>`).join('')}<a href="${root}photo-credits/">Photo credits</a></nav>
+    <nav aria-label="Footer">${NAV.map(([href, label]) => `<a href="${root + href || './'}">${label}</a>`).join('')}<a href="${root}photo-credits/">Photo credits</a></nav>
     <span>© ${new Date().getFullYear()} Vinayak Travels, Ahmedabad</span>
   </div>
 </footer>
